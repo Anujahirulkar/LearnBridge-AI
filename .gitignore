@@ -1,0 +1,78 @@
+```gitignore
+# ==========================================
+# ROOT GITIGNORE
+# React + Node.js + Python Project
+# ==========================================
+
+# 1. Environment variables
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Allow example environment files
+!.env.example
+!**/.env.example
+
+# 2. Node.js dependencies
+node_modules/
+**/node_modules/
+
+# 3. Build and coverage files
+build/
+dist/
+coverage/
+
+# 4. Google Cloud credentials
+server/ageless-accord-475504-h7-*.json
+
+# 5. Private keys and certificates
+*.pem
+*.key
+*.p12
+
+# 6. Salesforce local authentication/configuration
+.sfdx/
+**/.sfdx/
+.sf/
+**/.sf/
+
+# 7. Temporary and uploaded files
+server/cookies.txt
+server/uploads/
+server/t.webm
+server/youtube_audio.mp3
+
+# 8. Generated media and temporary outputs
+*.webm
+*.mp3
+*.srt
+*.vtt
+
+# 9. Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# 10. IDE files
+.vscode/
+.idea/
+
+# 11. Python cache
+__pycache__/
+*.pyc
+*.whl
+.cache/
+
+# 12. Operating system files
+.DS_Store
+Thumbs.db
+
+# 13. ESLint cache
+.eslintcache
+```
+# Local testing files
+server/test-key.js
+server/test-api.js
+server/list-models.js
+index_js.txt.txt

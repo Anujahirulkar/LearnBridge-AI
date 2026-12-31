@@ -1,0 +1,58 @@
+```gitignore
+# ==========================================
+# SERVER GITIGNORE - SAFE HORIZON PROJECT
+# React Client + Node.js Server
+# ==========================================
+
+# 1. Dependencies
+node_modules/
+**/node_modules/
+
+# 2. Environment variables and API keys
+.env
+.env.*
+!.env.example
+
+# 3. Google Cloud service account credentials
+ageless-accord-475504-h7-3d2e5012bf47.json
+ageless-accord-475504-h7-4fb2548ae7b0.json
+
+# Other private key and certificate files
+*.key
+*.pem
+*.p12
+
+# 4. Build and runtime files
+dist/
+tmp/
+
+# 5. Uploaded and generated files
+uploads/
+cookies.txt
+t.webm
+youtube_audio.mp3
+
+# 6. Generated audio, subtitle and text files
+public/*.mp3
+public/*.srt
+public/*.vtt
+public/*.txt
+
+# 7. Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# 8. Python and Whisper cache
+__pycache__/
+*.pyc
+*.whl
+.cache/
+
+# 9. Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.eslintcache
+```
