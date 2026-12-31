@@ -260,6 +260,18 @@ It aims to support learners who face language barriers while accessing digital e
 
 
 
+📚 Documentation
+
+
+
+Detailed technical documentation is available in the docs folder.
+
+
+
+\- \[System Architecture](docs/ARCHITECTURE.md) – LearnBridge AI architecture, components, technologies, and communication flow.
+
+
+
 👩‍💻 Developer
 
 
