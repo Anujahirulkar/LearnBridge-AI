@@ -1,272 +1,5 @@
-// import React, { useState, useEffect } from 'react';
-// import axios from 'axios';
-
-// const TextSummarization = () => {
-//     const [text, setText] = useState('');
-//     const [summary, setSummary] = useState('');
-//     const [loading, setLoading] = useState(false);
-//     const [detailLevel, setDetailLevel] = useState('short');
-//     const [stats, setStats] = useState({ words: 0, chars: 0 });
-
-//     // Update statistics whenever text changes
-//     useEffect(() => {
-//         const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-//         setStats({ words, chars: text.length });
-//     }, [text]);
-
-//     const handleSummarize = async () => {
-//         if (!text || text.length < 20) {
-//             return alert("Please enter a longer text (at least 20 characters) for a meaningful summary.");
-//         }
-//         setLoading(true);
-//         setSummary(''); // Clear previous summary
-//         try {
-//             const response = await axios.post('http://localhost:5000/api/summarize', {
-//                 text,
-//                 detailLevel
-//             });
-//             setSummary(response.data.summary);
-//         } catch (error) {
-//             console.error(error);
-//             alert("Summarization failed. Please ensure the server is active.");
-//         } finally {
-//             setLoading(false);
-//         }
-//     };
-
-//     const copyToClipboard = () => {
-//         navigator.clipboard.writeText(summary);
-//         alert("Summary copied to clipboard!");
-//     };
-
-//     return (
-//         <div className="summarizer-page" style={styles.pageContainer}>
-//             <div style={styles.glassCard}>
-//                 <header style={styles.header}>
-//                     <h1 style={styles.title}>AI Text Summarizer</h1>
-//                     <p style={styles.subtitle}>Transform long documents into concise, actionable insights instantly.</p>
-//                 </header>
-
-//                 <div style={styles.inputSection}>
-//                     <div style={styles.labelRow}>
-//                         <span style={styles.label}>Source Content</span>
-//                         <span style={styles.counters}>
-//                             {stats.words} Words | {stats.chars} Characters
-//                         </span>
-//                     </div>
-//                     <textarea 
-//                         style={styles.textarea}
-//                         placeholder="Paste your document or long paragraph here..."
-//                         value={text}
-//                         onChange={(e) => setText(e.target.value)}
-//                     />
-//                 </div>
-
-//                 <div style={styles.controlsRow}>
-//                     <div style={styles.selectGroup}>
-//                         <label style={styles.innerLabel}>Summary Depth</label>
-//                         <select 
-//                             value={detailLevel} 
-//                             onChange={(e) => setDetailLevel(e.target.value)} 
-//                             style={styles.select}
-//                         >
-//                             <option value="short">Quick Overview (2 Sentences)</option>
-//                             <option value="bullets">Key Highlights (Bullet Points)</option>
-//                             <option value="detailed">In-depth Analysis (Detailed)</option>
-//                         </select>
-//                     </div>
-
-//                     <button 
-//                         onClick={handleSummarize}
-//                         disabled={loading}
-//                         style={{
-//                             ...styles.mainButton,
-//                             backgroundColor: loading ? '#94a3b8' : '#10b981',
-//                             cursor: loading ? 'not-allowed' : 'pointer'
-//                         }}
-//                     >
-//                         {loading ? (
-//                             <span className="loader-text">Analyzing Content...</span>
-//                         ) : (
-//                             "Generate Summary"
-//                         )}
-//                     </button>
-//                 </div>
-
-//                 {summary && (
-//                     <div className="result-area" style={styles.resultContainer}>
-//                         <div style={styles.resultHeader}>
-//                             <h3 style={styles.resultTitle}>Summarized Result</h3>
-//                             <button onClick={copyToClipboard} style={styles.copyBtn}>
-//                                 📋 Copy text
-//                             </button>
-//                         </div>
-//                         <div style={styles.resultContent}>
-//                             {summary}
-//                         </div>
-//                     </div>
-//                 )}
-//             </div>
-//         </div>
-//     );
-// };
-
-// // Advanced Styling Object (CSS-in-JS)
-// const styles = {
-//     pageContainer: {
-//         padding: '60px 20px',
-//         minHeight: '100vh',
-//         background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)',
-//         fontFamily: "'Inter', sans-serif"
-//     },
-//     glassCard: {
-//         maxWidth: '900px',
-//         margin: '0 auto',
-//         background: '#ffffff',
-//         padding: '40px',
-//         borderRadius: '20px',
-//         boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05)',
-//         border: '1px solid #e2e8f0'
-//     },
-//     header: {
-//         textAlign: 'center',
-//         marginBottom: '40px'
-//     },
-//     title: {
-//         fontSize: '32px',
-//         fontWeight: '800',
-//         color: '#1e293b',
-//         marginBottom: '10px',
-//         letterSpacing: '-0.5px'
-//     },
-//     subtitle: {
-//         color: '#64748b',
-//         fontSize: '16px'
-//     },
-//     inputSection: {
-//         marginBottom: '25px'
-//     },
-//     labelRow: {
-//         display: 'flex',
-//         justifyContent: 'space-between',
-//         marginBottom: '8px',
-//         alignItems: 'center'
-//     },
-//     label: {
-//         fontWeight: '600',
-//         color: '#475569',
-//         fontSize: '14px',
-//         textTransform: 'uppercase'
-//     },
-//     counters: {
-//         fontSize: '12px',
-//         color: '#94a3b8',
-//         background: '#f1f5f9',
-//         padding: '4px 10px',
-//         borderRadius: '12px'
-//     },
-//     textarea: {
-//         width: '100%',
-//         height: '220px',
-//         padding: '20px',
-//         borderRadius: '12px',
-//         border: '1px solid #cbd5e1',
-//         fontSize: '16px',
-//         lineHeight: '1.6',
-//         color: '#334155',
-//         outline: 'none',
-//         transition: 'border-color 0.2s',
-//         resize: 'none'
-//     },
-//     controlsRow: {
-//         display: 'flex',
-//         justifyContent: 'space-between',
-//         alignItems: 'flex-end',
-//         gap: '20px',
-//         marginBottom: '40px'
-//     },
-//     selectGroup: {
-//         flex: 1,
-//         display: 'flex',
-//         flexDirection: 'column',
-//         gap: '8px'
-//     },
-//     innerLabel: {
-//         fontSize: '13px',
-//         fontWeight: '600',
-//         color: '#64748b'
-//     },
-//     select: {
-//         padding: '12px',
-//         borderRadius: '8px',
-//         border: '1px solid #cbd5e1',
-//         backgroundColor: '#fff',
-//         fontSize: '15px',
-//         color: '#334155',
-//         cursor: 'pointer'
-//     },
-//     mainButton: {
-//         padding: '14px 40px',
-//         color: 'white',
-//         border: 'none',
-//         borderRadius: '10px',
-//         fontSize: '16px',
-//         fontWeight: '700',
-//         transition: 'all 0.3s ease',
-//         boxShadow: '0 4px 6px -1px rgba(16, 185, 129, 0.2)'
-//     },
-//     resultContainer: {
-//         marginTop: '20px',
-//         padding: '30px',
-//         backgroundColor: '#f0fdf4',
-//         borderRadius: '16px',
-//         border: '1px solid #bbf7d0',
-//         animation: 'fadeIn 0.5s ease-out'
-//     },
-//     resultHeader: {
-//         display: 'flex',
-//         justifyContent: 'space-between',
-//         alignItems: 'center',
-//         marginBottom: '15px'
-//     },
-//     resultTitle: {
-//         margin: 0,
-//         fontSize: '18px',
-//         color: '#166534',
-//         fontWeight: '700'
-//     },
-//     copyBtn: {
-//         background: '#fff',
-//         border: '1px solid #dcfce7',
-//         padding: '6px 12px',
-//         borderRadius: '6px',
-//         fontSize: '13px',
-//         cursor: 'pointer',
-//         color: '#15803d',
-//         fontWeight: '600'
-//     },
-//     resultContent: {
-//         lineHeight: '1.8',
-//         whiteSpace: 'pre-wrap',
-//         color: '#14532d',
-//         fontSize: '16px'
-//     }
-// };
-
-// export default TextSummarization;
-
-
-
-
-
-
-
-
-
-
-
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+﻿import React, { useState, useEffect } from 'react';
+import { summarizeText } from '../services/api';
 
 const TextSummarization = () => {
     const [text, setText] = useState('');
@@ -286,7 +19,7 @@ const TextSummarization = () => {
     useEffect(() => {
         if (summary) {
             let i = 0;
-            setDisplaySummary(''); 
+            setDisplaySummary('');
             const interval = setInterval(() => {
                 setDisplaySummary((prev) => prev + summary.charAt(i));
                 i++;
@@ -296,20 +29,26 @@ const TextSummarization = () => {
         }
     }, [summary]);
 
-    const handleSummarize = async () => {
-        if (!text || text.length < 20) return alert("System requires more data for processing.");
-        setLoading(true);
-        setSummary('');
-        setDisplaySummary('');
-        try {
-            const response = await axios.post('http://localhost:5000/api/summarize', { text, detailLevel });
-            setSummary(response.data.summary);
-        } catch (error) {
-            alert("Engine pipeline interrupted. Verify local server status.");
-        } finally {
-            setLoading(false);
-        }
-    };
+const handleSummarize = async () => {
+    if (!text || text.length < 20) {
+        return alert("System requires more data for processing.");
+    }
+
+    setLoading(true);
+    setSummary('');
+    setDisplaySummary('');
+
+    try {
+        const data = await summarizeText(text, detailLevel);
+        setSummary(data.summary);
+    } catch (error) {
+        console.error("Summarization Error:", error);
+        alert("Engine pipeline interrupted. Verify server status.");
+    } finally {
+        setLoading(false);
+    }
+};
+
 
     return (
         <div style={styles.pageWrapper}>
@@ -339,8 +78,8 @@ const TextSummarization = () => {
                             <span style={styles.statItem}>{stats.chars} CHR</span>
                         </div>
                     </div>
-                    
-                    <textarea 
+
+                    <textarea
                         style={styles.engineTextarea}
                         placeholder="Input raw data for intelligence extraction..."
                         value={text}
@@ -350,9 +89,9 @@ const TextSummarization = () => {
                     <div style={styles.controlsRow}>
                         <div style={styles.selectGroup}>
                             <label style={styles.selectLabel}>EXTRACTION PROTOCOL</label>
-                            <select 
-                                value={detailLevel} 
-                                onChange={(e) => setDetailLevel(e.target.value)} 
+                            <select
+                                value={detailLevel}
+                                onChange={(e) => setDetailLevel(e.target.value)}
                                 style={styles.engineSelect}
                             >
                                 <option value="short">Short Overview (Condensed Summary)</option>
@@ -361,7 +100,7 @@ const TextSummarization = () => {
                             </select>
                         </div>
 
-                        <button 
+                        <button
                             onClick={handleSummarize}
                             disabled={loading}
                             style={loading ? styles.btnLoading : styles.engineBtn}
@@ -371,7 +110,7 @@ const TextSummarization = () => {
                                     <div className="pulse-ring"></div>
                                     <span>ANALYZING...</span>
                                 </div>
-                            ) : "LAUNCH SUMMARIZER →"}
+                            ) : "LAUNCH SUMMARIZER â†’"}
                         </button>
                     </div>
                 </div>
@@ -383,8 +122,8 @@ const TextSummarization = () => {
                                 <div style={styles.outputLed}></div>
                                 <h3 style={styles.resultTitle}>TRANSFORMED INTELLIGENCE</h3>
                             </div>
-                            <button 
-                                onClick={() => {navigator.clipboard.writeText(summary); alert('Data Buffered');}} 
+                            <button
+                                onClick={() => {navigator.clipboard.writeText(summary); alert('Data Buffered');}}
                                 style={styles.copyButton}
                             >
                                 BUFFER OUTPUT
@@ -425,7 +164,7 @@ const TextSummarization = () => {
 const styles = {
     pageWrapper: {
         minHeight: '100vh',
-        backgroundColor: '#020617', 
+        backgroundColor: '#020617',
         color: '#f8fafc',
         display: 'flex',
         justifyContent: 'center',
@@ -491,10 +230,10 @@ const styles = {
     resultTitleGroup: { display: 'flex', alignItems: 'center', gap: '12px' },
     resultTitle: { fontSize: '12px', color: '#94a3b8', margin: 0, letterSpacing: '1px' },
     copyButton: { background: 'none', border: '1px solid #334155', color: '#64748b', padding: '5px 15px', borderRadius: '4px', cursor: 'pointer' },
-    resultBody: { 
-        fontSize: '18px', 
-        lineHeight: '1.8', 
-        color: '#f1f5f9', 
+    resultBody: {
+        fontSize: '18px',
+        lineHeight: '1.8',
+        color: '#f1f5f9',
         marginTop: '20px',
         whiteSpace: 'pre-wrap', // Forces the bullet points to appear one below the other
         textAlign: 'left'
